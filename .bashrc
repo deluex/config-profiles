@@ -1,6 +1,14 @@
 
 umask 022
 
+# Environment config
+function source_if_exist() {
+    local fpath="$1"
+    if [ -f $fpath ]; then
+        source $fpath
+    fi
+}
+
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 export LANGUAGE=C.UTF-8
@@ -12,16 +20,7 @@ export PIP_INDEX_URL="https://mirrors.aliyun.com/pypi/simple/"
 export RUSTUP_DIST_SERVER="https://mirrors.aliyun.com/rustup/"
 export RUSTUP_UPDATE_ROOT="https://mirrors.aliyun.com/rustup/rustup/"
 
-export ANTHROPIC_API_KEY=""
-export ANTHROPIC_BASE_URL=""
-export ANTHROPIC_MODEL=""
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="$ANTHROPIC_MODEL"
-export ANTHROPIC_DEFAULT_SONNET_MODEL="$ANTHROPIC_MODEL"
-export ANTHROPIC_DEFAULT_OPUS_MODEL="$ANTHROPIC_MODEL"
-export CLAUDE_CODE_SUBAGENT_MODEL="$ANTHROPIC_MODEL"
-export CLAUDE_CODE_ATTRIBUTION_HEADER="0"
-export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS="1"
-export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"
+source_if_exist claude-env.sh
 
 # If not running interactively, return
 [ -z "$PS1" ] && return
@@ -53,13 +52,6 @@ function bash_set_proxy() {
 
 function bash_unset_proxy() {
     unset HTTP_PROXY HTTPS_PROXY NO_PROXY http_proxy https_proxy no_proxy
-}
-
-function source_if_exist() {
-    local fpath="$1"
-    if [ -f $fpath ]; then
-        source $fpath
-    fi
 }
 
 function cd() {
@@ -94,7 +86,7 @@ function color() {
 }
 
 export PROMPT_COMMAND='echo'
-export PS1="$(color 32)\u$(color 0)@$(color 94)\h $(color 33)\w$(color 92)\$(__git_ps1)$(color 0)\n\$ "
+export PS1="$(color 32)\u$(color 0)@$(color 94)\h $(color 33)\w$(color 92)\$(__git_ps1)$(color 0)\n\\$ "
 
 bind "set show-all-if-ambiguous on"
 
